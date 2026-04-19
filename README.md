@@ -1,0 +1,50 @@
+# BankSimulation — OOP-Based Banking System
+
+A console-based banking simulation built with Java, demonstrating core Object-Oriented Programming principles.
+
+## OOP Concepts Used
+
+- **Abstraction** — `BankAccount` is an abstract class that defines the blueprint for all account types
+- **Encapsulation** — Account balance is private and can only be modified through `deposit()` and `withdraw()`
+- **Inheritance** — `SavingsAccount` and `CheckingAccount` extend `BankAccount`
+- **Polymorphism** — Each account type implements `canWithdraw()` and `applyInterest()` differently
+
+## Features
+
+- Create savings and checking accounts
+- Deposit and withdraw funds
+- Transfer money between accounts
+- Apply interest or monthly fees
+- View full transaction history per account
+- Custom exception handling for insufficient funds
+
+## Technologies
+
+- Java 21
+- No external dependencies
+
+## How to Run
+
+1. Clone the repository
+2. Open in IntelliJ IDEA
+3. Run `Main.java`
+
+## Project Structure
+src/
+├── com/banksimulation/
+│   ├── model/
+│   │   ├── BankAccount.java        # Abstract base class
+│   │   ├── SavingsAccount.java     # Earns interest
+│   │   └── CheckingAccount.java    # Allows overdraft
+│   ├── service/
+│   │   └── Bank.java               # Manages all accounts
+│   ├── exception/
+│   │   └── InsufficientFundsException.java
+│   └── Main.java
+
+## What I Learned
+
+- Designing class hierarchies with abstract classes
+- Applying encapsulation to protect sensitive data
+- Using polymorphism to write flexible, reusable code
+- Custom exception handling in Java
