@@ -42,9 +42,19 @@ src/
 │   │   └── InsufficientFundsException.java
 │   └── Main.java
 
+
+## Design Patterns
+
+- **Singleton** — Only one `Bank` instance exists throughout the application (`BankSingleton`)
+- **Factory** — `AccountFactory` decides which account type to create based on a string parameter
+- **Observer** — `AccountObserver` interface notifies subscribers when balance drops below threshold
+
+
 ## What I Learned
 
 - Designing class hierarchies with abstract classes
 - Applying encapsulation to protect sensitive data
 - Using polymorphism to write flexible, reusable code
 - Custom exception handling in Java
+- Implementing Singleton, Factory, and Observer design patterns
+- Using interfaces for flexible, decoupled design
