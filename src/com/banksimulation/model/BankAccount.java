@@ -3,6 +3,9 @@ package com.banksimulation.model;
 import com.banksimulation.exception.InsufficientFundsException;
 import java.util.ArrayList;
 import java.util.List;
+import com.banksimulation.patterns.AccountObserver;
+import java.util.ArrayList;
+import java.util.List;
 
 //asbtract because we can not create a back account obj.
 public abstract class BankAccount {
@@ -10,6 +13,8 @@ public abstract class BankAccount {
     private final String owner;
     private double balance; //private because can change with just deposit and withdraw
     private final List<String> transactionHistory;
+    private final List<AccountObserver> observers = new ArrayList<>();
+    private double lowBalanceThreshold = 100.0;
 
 
     public BankAccount(String accountNumber,String owner,double initialBalance){
@@ -39,6 +44,7 @@ public abstract class BankAccount {
         }
         balance-=amount;
         transactionHistory.add("Withdrawal: -"+amount+"| Balance: "+balance );
+        notifyObservers();
     }
 
     protected abstract boolean canWithdraw(double amount);//accourding to the account's limit
@@ -56,6 +62,17 @@ public abstract class BankAccount {
         }
     }
 
+    public void addObserver(AccountObserver observer){
+        observers.add(observer);
+    }
+
+    private void notifyObservers(){
+        if(balance < lowBalanceThreshold){
+            for(AccountObserver observer: observers){
+                observer.onLowBalance(accountNumber,balance);
+            }
+        }
+    }
 
     public String getAccountNumber() {
         return accountNumber;
