@@ -6,7 +6,6 @@ public class BankSingleton {
     private static BankSingleton instance;
     private final Bank bank;
 
-
     private BankSingleton(){
         this.bank=new Bank("MyBank");
     }

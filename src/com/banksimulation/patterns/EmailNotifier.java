@@ -1,5 +1,6 @@
 package com.banksimulation.patterns;
 
+// Simulated: prints the email instead of sending it.
 public class EmailNotifier implements AccountObserver{
     private final String email;
 

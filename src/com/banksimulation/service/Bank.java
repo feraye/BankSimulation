@@ -16,16 +16,13 @@ public class Bank {
 
     public void addAccount(BankAccount account){
         accounts.add(account);
-        System.out.println("Account added: "+account.getAccountNumber()+"| Owner: "+account.getOwner());
-
-
+        System.out.println("Account added: "+account.getAccountNumber()+" | Owner: " + account.getOwner());
     }
-
 
     public BankAccount findAccount(String accountNumber){
         for(BankAccount account: accounts){
             if(account.getAccountNumber().equals(accountNumber)){
-                return  account;
+                return account;
             }
         }
         throw new IllegalArgumentException("Account not found: "+accountNumber);
@@ -59,7 +56,6 @@ public class Bank {
             System.out.println();
         }
     }
-
 
     public String getName() {
         return name;

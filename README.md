@@ -29,26 +29,40 @@ A console-based banking simulation built with Java, demonstrating core Object-Or
 2. Open in IntelliJ IDEA
 3. Run `Main.java`
 
-## Project Structure
-src/
-├── com/banksimulation/
-│   ├── model/
-│   │   ├── BankAccount.java        # Abstract base class
-│   │   ├── SavingsAccount.java     # Earns interest
-│   │   └── CheckingAccount.java    # Allows overdraft
-│   ├── service/
-│   │   └── Bank.java               # Manages all accounts
-│   ├── exception/
-│   │   └── InsufficientFundsException.java
-│   └── Main.java
+Or from the terminal:
 
+```bash
+javac -d out $(find src -name "*.java")
+java -cp out Main
+```
+
+## Project Structure
+
+```
+src/
+├── Main.java                          # Demo: accounts, transfers, interest, statements
+└── com/banksimulation/
+    ├── model/
+    │   ├── BankAccount.java           # Abstract base class
+    │   ├── SavingsAccount.java        # Earns interest
+    │   └── CheckingAccount.java       # Allows overdraft, pays a monthly fee
+    ├── service/
+    │   └── Bank.java                  # Manages all accounts and transfers
+    ├── patterns/
+    │   ├── BankSingleton.java         # Singleton
+    │   ├── AccountFactory.java        # Factory
+    │   ├── AccountObserver.java       # Observer interface
+    │   ├── ConsoleNotifier.java
+    │   └── EmailNotifier.java         # Simulated email notification
+    └── exception/
+        └── InsufficientFundsException.java
+```
 
 ## Design Patterns
 
 - **Singleton** — Only one `Bank` instance exists throughout the application (`BankSingleton`)
 - **Factory** — `AccountFactory` decides which account type to create based on a string parameter
 - **Observer** — `AccountObserver` interface notifies subscribers when balance drops below threshold
-
 
 ## What I Learned
 
